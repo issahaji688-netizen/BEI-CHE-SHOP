@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Duka Langu</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.box{max-width:600px;margin:20px auto;background:#fff;padding:25px;border-radius:15px}
+.box input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.add{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.item{display:flex;gap:12px;align-items:center;background:#f9f9f9;padding:10px;border-radius:12px;margin:10px 0}
+.item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.item div{flex:1}
+.del{background:#ef4444;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+  <h2>🔐 Admin Login</h2>
+  <input type="password" id="pass" placeholder="Weka password">
+  <button class="add" onclick="ingia()">Ingia</button>
+</div>
+
+<div class="box" id="adminBox" style="display:none">
+  <h2>➕ Ongeza Bidhaa</h2>
+  <input id="jina" placeholder="Jina la bidhaa, mfano Viatu Nike">
+  <input id="bei" placeholder="Bei, mfano 80,000">
+  <input id="picha" placeholder="Link ya picha https://...">
+  <p style="text-align:center;color:#888">au chagua picha kutoka simu/computer</p>
+  <input type="file" id="filePicha" accept="image/*">
+  <button class="add" onclick="ongeza()">Ongeza Bidhaa</button>
+
+  <h2 style="margin-top:30px">📦 Bidhaa Zangu</h2>
+  <div id="list"></div>
+  <a href="index.html">← Rudi kwenye duka</a>
+</div>
+
+<script>
+const PASSWORD = "1234"; // BADILISHA HAPA
+let pichaData = "";
+
+function ingia(){
+  if(document.getElementById("pass").value === PASSWORD){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("adminBox").style.display="block";
+    onyeshaAdmin();
+  } else alert("Password siyo sahihi");
+}
+
+document.getElementById("filePicha").onchange = e => {
+  const reader = new FileReader();
+  reader.onload = () => pichaData = reader.result;
+  reader.readAsDataURL(e.target.files[0]);
+};
+
+function pataBidhaa(){
+  return JSON.parse(localStorage.getItem("bidhaa")) || [];
+}
+function hifadhi(vitu){
+  localStorage.setItem("bidhaa", JSON.stringify(vitu));
+}
+
+function ongeza(){
+  const jina = document.getElementById("jina").value;
+  const bei = document.getElementById("bei").value;
+  const picha = pichaData || document.getElementById("picha").value;
+  if(!jina || !bei || !picha) return alert("Jaza jina, bei na picha");
+
+  let vitu = pataBidhaa();
+  vitu.unshift({jina, bei, picha});
+  hifadhi(vitu);
+  alert("Bidhaa imeongezwa ✅");
+  location.reload();
+}
+
+function futa(index){
+  if(!confirm("Una uhakika unataka kuifuta?")) return;
+  let vitu = pataBidhaa();
+  vitu.splice(index,1);
+  hifadhi(vitu);
+  onyeshaAdmin();
+}
+
+function onyeshaAdmin(){
+  const vitu = pataBidhaa();
+  document.getElementById("list").innerHTML = vitu.length ? vitu.map((k,i)=>`
+    <div class="item">
+      <img src="${k.picha}">
+      <div><b>${k.jina}</b><br>TSh ${k.bei}</div>
+      <button class="del" onclick="futa(${i})">Futa</button>
+    </div>`).join("") : "<p>Hakuna bidhaa bado, ongeza ya kwanza juu.</p>";
+}
+</script>
+</body>
+</html>
