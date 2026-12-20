@@ -56,10 +56,10 @@ document.getElementById("filePicha").onchange = e => {
 };
 
 function pataBidhaa(){
-  return JSON.parse(localStorage.getItem("bidhaa")) || [];
+  return JSON.parse(localStorage.getItem("bidhaa2")) || [];
 }
 function hifadhi(vitu){
-  localStorage.setItem("bidhaa", JSON.stringify(vitu));
+  localStorage.setItem("bidhaa2", JSON.stringify(vitu));
 }
 
 function ongeza(){
