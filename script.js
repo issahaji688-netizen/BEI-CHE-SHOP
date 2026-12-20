@@ -16,7 +16,7 @@ function onyesha(list){
         <div class="price">TSh ${k.bei}</div>
         <a class="btn" target="_blank"
            href="https://wa.me/${nambaYangu}?text=${encodeURIComponent('Habari, nataka hii: '+k.jina+' - TSh '+k.bei)}">
-           Nataka Hii 💬
+           Nataka Hii 📞
         </a>
       </div>
     </div>`).join("");
